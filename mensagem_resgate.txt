@@ -1,0 +1,5 @@
+SIMULAÇÃO EDUCACIONAL — NÃO É UM RESGATE REAL
+
+Este arquivo representa a mensagem que uma família de ransomware poderia exibir.
+Nenhum pagamento é solicitado. Os arquivos originais deste laboratório foram preservados.
+Para estudar a recuperação, execute o simulador com a opção --descriptografar.
