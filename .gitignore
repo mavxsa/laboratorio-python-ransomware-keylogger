@@ -1,0 +1,12 @@
+# Chave local de criptografia: nunca publicar
+*.key
+
+# Registros gerados durante os testes
+keylogger/registros_teclas.txt
+
+# Arquivos criptografados gerados pelo laboratório
+ransomware/arquivos_teste/*.enc
+
+# Cache Python
+__pycache__/
+*.pyc
