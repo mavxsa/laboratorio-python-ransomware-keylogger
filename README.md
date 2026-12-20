@@ -1,110 +1,124 @@
 # Laboratório Python — Simulação de Ransomware e Keylogger
 
-Projeto prático desenvolvido para o desafio da DIO. O laboratório demonstra, em ambiente local e controlado, conceitos de criptografia de arquivos, registro explícito de teclas em uma janela própria e medidas defensivas.
+## Sobre o projeto
 
-> **Limites de segurança:** o ransomware cria cópias criptografadas apenas dos arquivos `.txt` dentro de `ransomware/arquivos_teste/`; não apaga nem altera os originais. O simulador de teclado registra somente as teclas digitadas no campo de texto da própria janela. Não há captura global, ocultação, persistência ou envio de dados por e-mail.
+Este projeto foi desenvolvido como parte de um desafio prático da DIO, com o objetivo de explorar conceitos relacionados à segurança da informação por meio da implementação de simuladores de ransomware e keylogger utilizando Python.
 
-## Requisitos
+O laboratório apresenta, de maneira controlada, duas técnicas frequentemente associadas a atividades maliciosas: a criptografia de arquivos para simular a indisponibilidade de dados e o registro de entradas do teclado para demonstrar riscos à privacidade das informações.
 
-- Windows 11
-- Python 3.13
-- Biblioteca `cryptography`
+Além da implementação técnica, o projeto aborda mecanismos de prevenção, proteção e recuperação diante dessas ameaças.
 
-## Estrutura do projeto
+## Objetivos
 
-```text
-laboratorio-python-malware-simulado/
-├── README.md
-├── .gitignore
-├── requirements.txt
-├── defesa/
-│   └── medidas_protecao.md
-├── evidencias/
-│   ├── 01-criptografia.png
-│   ├── 02-descriptografia.png
-│   └── 03-keylogger.png
-├── keylogger/
-│   └── simulador.py
-└── ransomware/
-    ├── arquivos_teste/
-    │   └── exemplo.txt
-    ├── mensagem_resgate.txt
-    └── simulador.py
-```
+- Compreender o funcionamento básico de mecanismos de criptografia de arquivos.
+- Demonstrar o processo de criptografia e recuperação de dados.
+- Entender como o registro de entradas do teclado pode representar um risco à privacidade.
+- Explorar bibliotecas e recursos da linguagem Python.
+- Identificar medidas de proteção contra ameaças relacionadas a ransomware e keyloggers.
 
-## 1. Preparar o ambiente (Windows 11)
+## Tecnologias utilizadas
 
-Abra o PowerShell dentro da pasta do projeto e confira a versão do Python:
+| Tecnologia | Aplicação |
+|---|---|
+| Python 3.13.17 | Desenvolvimento dos simuladores |
+| Cryptography | Criptografia e descriptografia de arquivos |
+| Tkinter | Interface gráfica do simulador de teclado |
+| PowerShell | Execução e validação dos testes |
+| Windows 11 | Ambiente de desenvolvimento e testes |
 
-```powershell
-py -3.13 --version
-```
+## Desenvolvimento
 
-Instale as dependências:
+### 1. Simulador de Ransomware
 
-```powershell
-py -3.13 -m pip install -r requirements.txt
-```
+O primeiro componente reproduz, em ambiente controlado, o princípio de funcionamento de um ransomware por meio da criptografia de arquivos.
 
-## 2. Ransomware simulado
+A implementação utiliza a biblioteca `cryptography`, com o mecanismo Fernet, para gerar uma chave de teste e produzir cópias criptografadas dos arquivos selecionados.
 
-Para executar a simulação de criptografia:
+O simulador também possui uma função de descriptografia, permitindo recuperar o conteúdo utilizando a chave correspondente.
 
-```powershell
-py -3.13 ransomware\simulador.py
-```
+**Características da implementação:**
 
-Na primeira execução, o programa cria uma chave local em `ransomware\chave_teste.key` e gera arquivos `.enc` a partir dos arquivos de teste. Os arquivos originais permanecem intactos.
+- Geração local de uma chave de criptografia.
+- Criação de cópias criptografadas com extensão `.enc`.
+- Recuperação dos arquivos por meio da chave gerada.
+- Preservação dos arquivos originais durante todo o processo.
 
-Para recuperar o arquivo de teste:
+O objetivo é demonstrar os impactos da criptografia sobre a disponibilidade dos dados e a importância de mecanismos confiáveis de recuperação.
 
-```powershell
-py -3.13 ransomware\simulador.py --descriptografar
-```
+### 2. Simulador de Keylogger
 
-A chave gerada é necessária para descriptografar. **Não publique `chave_teste.key`**: ela é ignorada pelo Git por meio do `.gitignore`.
+O segundo componente demonstra o conceito de captura de entradas do teclado.
 
-A mensagem fictícia `ransomware/mensagem_resgate.txt` é apenas um artefato didático; não solicita pagamento real.
+Desenvolvido em Python com a biblioteca Tkinter, o simulador utiliza uma interface gráfica própria na qual o usuário pode digitar um texto de teste.
 
-## 3. Keylogger simulado (janela própria)
+As teclas digitadas no campo de texto são registradas em um arquivo local, permitindo observar como informações inseridas em um ambiente podem ser armazenadas e posteriormente analisadas.
 
-Execute:
+**Características da implementação:**
 
-```powershell
-py -3.13 keylogger\simulador.py
-```
+- Interface gráfica para interação com o usuário.
+- Registro de caracteres e teclas especiais.
+- Armazenamento local dos registros.
+- Encerramento controlado da sessão.
 
-Digite um texto fictício somente no campo da janela. O programa registra os caracteres digitados nesse campo em `keylogger/registros_teclas.txt`. Use o botão **Encerrar e salvar** para finalizar a sessão.
+A implementação é intencionalmente limitada à própria janela, sem monitoramento global do teclado ou captura de informações de outros aplicativos.
 
-O simulador não monitora outros aplicativos nem captura as teclas digitadas fora da própria janela.
+## Resultados obtidos
 
-**Privacidade:** `registros_teclas.txt` é um arquivo local de teste e não deve ser publicado no repositório, pois pode conter o texto digitado durante a demonstração.
+Os testes realizados demonstraram o funcionamento esperado dos dois simuladores.
 
-## 4. Medidas de prevenção e defesa
+**Ransomware:** foi possível gerar uma chave de teste, criptografar uma cópia do arquivo de exemplo e preservar o conteúdo original.
 
-Consulte [`defesa/medidas_protecao.md`](defesa/medidas_protecao.md).
+**Descriptografia:** o processo de recuperação foi concluído com sucesso utilizando a chave gerada durante a simulação.
 
-Entre as medidas abordadas estão backups offline, proteção de endpoints, atualizações de segurança, princípio do menor privilégio e conscientização dos usuários.
+**Keylogger:** o simulador registrou corretamente as teclas digitadas na interface própria, incluindo caracteres, espaços e teclas especiais.
 
-## 5. Evidências
+Os resultados confirmaram a execução dos mecanismos implementados e permitiram observar, na prática, conceitos importantes relacionados à segurança da informação.
 
-O diretório `evidencias/` contém capturas de tela dos testes realizados:
+## Evidências dos testes
 
-1. `01-criptografia.png` — execução da criptografia e preservação dos arquivos originais.
-2. `02-descriptografia.png` — recuperação do arquivo de teste.
-3. `03-keylogger.png` — registro das teclas digitadas no ambiente controlado.
+As capturas de tela abaixo documentam os resultados obtidos durante a execução do laboratório.
 
-As evidências devem ser revisadas antes da publicação para garantir que não exibam chaves de criptografia, dados pessoais ou conteúdo sensível.
+- **01 — Criptografia:** demonstra a geração da cópia criptografada e a preservação dos arquivos originais.
+- **02 — Descriptografia:** apresenta a recuperação do arquivo de teste.
+- **03 — Keylogger:** demonstra o registro das teclas digitadas no ambiente controlado.
 
-## 6. Resultados dos testes
+As evidências estão disponíveis no diretório `evidencias/` deste repositório.
 
-- **Ransomware simulado:** execução bem-sucedida, com criação de chave e geração de cópia criptografada do arquivo de teste. Os arquivos originais foram preservados.
-- **Recuperação:** descriptografia executada com sucesso utilizando a chave gerada durante o teste.
-- **Keylogger simulado:** registro das teclas digitadas no ambiente de teste, com geração do arquivo `registros_teclas.txt`. A captura é limitada à janela própria do simulador.
-- **Defesas estudadas:** backups offline, proteção de endpoints, atualizações de segurança, princípio do menor privilégio e conscientização dos usuários.
+## Medidas de prevenção e segurança
 
-## 7. Conclusão
+A análise das técnicas simuladas permite destacar algumas medidas importantes para reduzir os riscos associados a essas ameaças:
 
-O laboratório ilustra como a criptografia pode ser abusada para indisponibilizar arquivos e como o registro de entradas pode ameaçar a privacidade. Também demonstra medidas que ajudam a reduzir esses riscos, como backups offline, proteção de endpoints, atualizações, controle de privilégios e conscientização dos usuários.
+- **Backups periódicos:** manter cópias de segurança, preferencialmente offline ou isoladas da rede principal.
+- **Proteção de endpoints:** utilizar soluções de segurança capazes de identificar comportamentos suspeitos.
+- **Atualizações:** manter sistemas operacionais e aplicações atualizados.
+- **Princípio do menor privilégio:** limitar permissões de usuários e aplicações ao mínimo necessário.
+- **Conscientização:** orientar usuários sobre phishing, arquivos suspeitos e práticas seguras de navegação.
+- **Monitoramento:** acompanhar atividades incomuns e possíveis alterações não autorizadas em arquivos.
 
-O projeto foi executado em Windows 11 com Python 3.13.17, e os testes de criptografia, recuperação e registro de teclas foram concluídos com sucesso.
+As medidas complementares estão documentadas em `defesa/medidas_protecao.md`.
+
+## Limites de segurança do laboratório
+
+Este projeto foi desenvolvido exclusivamente para demonstração técnica em ambiente local e controlado.
+
+Os simuladores possuem limitações intencionais:
+
+- O ransomware atua somente sobre os arquivos de teste `.txt`, criando cópias criptografadas sem modificar ou excluir os originais.
+- O keylogger registra exclusivamente as teclas digitadas na janela própria do programa.
+- Não existem mecanismos de ocultação, persistência, captura global de teclado ou envio de informações para terceiros.
+
+Essas restrições mantêm os testes isolados e permitem estudar os conceitos sem comprometer outros arquivos, aplicações ou usuários.
+
+## Conclusão
+
+O desenvolvimento deste laboratório proporcionou uma experiência prática com Python aplicada à segurança da informação.
+
+A implementação dos simuladores permitiu compreender melhor os princípios de criptografia, recuperação de dados e registro de entradas, além de evidenciar os riscos que essas técnicas podem representar quando utilizadas de forma maliciosa.
+
+O projeto também reforçou a importância de estratégias preventivas, proteção de dados e mecanismos de resposta a incidentes.
+
+Mais do que implementar ferramentas, a atividade permitiu relacionar conceitos técnicos com situações reais de segurança cibernética.
+
+---
+
+**Projeto desenvolvido como parte dos desafios práticos da DIO.**
